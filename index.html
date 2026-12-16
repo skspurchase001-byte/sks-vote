@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>โหวตพนักงานดีเด่น SKS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pridi:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+  // ค่าติดตั้ง 2 ค่า (ไม่ใช่ความลับ) — ดูวิธีหาในคู่มือติดตั้ง
+  const LIFF_ID = '2013224069-Ycu0gMjN';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxVFrU2m4xGqYEJGI4nyplxSHKgvaIpiedL4pej6bzjO-_spcRj03FXsnFkY2ACHNM0/exec';
+</script>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root { --paper: #fff; --ground: #E9EEEA; --ink: #17251E; --soft: #55645B; --rule: #C9D3CC;
+    --wood: #1D5B41; --wood-d: #14432F; --pen: #1C3FAA; --pen-bg: #EEF2FF; --bad: #A8231B; --bad-bg: #FCEDEB; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--ground); color: var(--ink); font: 17px/1.5 Sarabun, system-ui, sans-serif; -webkit-text-size-adjust: 100%; min-height: 100vh; }
+  h1, h2 { font-family: Pridi, Sarabun, serif; font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
+  header { background: var(--wood); color: #fff; padding: 16px 16px 18px; }
+  header > div, main, .foot > div { max-width: 560px; margin: 0 auto; }
+  header h1 { font-size: 21px; } header p { margin: 2px 0 0; font-size: 15px; color: #D5E6DC; }
+  header button { border: 0; background: none; color: #fff; font: inherit; font-size: 16px; padding: 8px 12px 8px 0; min-height: 44px; cursor: pointer; }
+  main { padding: 14px 12px 24px; } main.footed { padding-bottom: 150px; }
+  .sheet { background: var(--paper); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+  .sheet h2 { font-size: 19px; } .sheet p { margin: 8px 0 0; }
+  .soft { color: var(--soft); font-size: 15px; }
+  .rules { margin: 10px 0 0; padding-left: 20px; font-size: 15px; color: var(--soft); } .rules li + li { margin-top: 3px; }
+  .btn { display: block; width: 100%; border: 0; border-radius: 6px; background: var(--wood); color: #fff; font: 600 18px/1.3 Sarabun, sans-serif; padding: 14px 16px; min-height: 54px; cursor: pointer; }
+  .btn:active { background: var(--wood-d); } .btn:disabled { background: #A9B5AE; cursor: default; }
+  .btn.plain { background: #fff; color: var(--wood); box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .btn + .btn { margin-top: 10px; } p + .btn, .rules + .btn { margin-top: 14px; }
+  button:focus-visible, .code:focus-visible { outline: 3px solid #E0A100; outline-offset: 2px; }
+  .row:has(input:focus-visible) { outline: 3px solid #E0A100; outline-offset: -3px; }
+  .code { width: 100%; font: 600 28px/1.2 Sarabun, monospace; letter-spacing: .14em; text-align: center; text-transform: uppercase; padding: 14px 8px; margin: 14px 0; border: 2px solid var(--rule); border-radius: 6px; color: var(--ink); background: #fff; }
+  .err { background: var(--bad-bg); color: var(--bad); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; font-weight: 600; } .err:empty { display: none; }
+  .done { color: var(--wood); font-weight: 700; }
+
+  /* บัตรโหวต: เลข | ชื่อ | ช่องกากบาท */
+  .dept { font: 600 16px/1.3 Pridi, Sarabun, serif; padding: 14px 4px 6px; color: var(--wood-d); }
+  .ballot { background: var(--paper); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: 48px 1fr 64px; align-items: stretch; min-height: 60px; cursor: pointer; position: relative; }
+  .row + .row { border-top: 1px solid var(--rule); }
+  .row input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .no { display: grid; place-items: center; font: 600 20px/1 Pridi, serif; background: #F1F4F2; border-right: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .who { padding: 9px 12px; align-self: center; font-weight: 600; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; } .who small { display: block; font-weight: 400; font-size: 14px; color: var(--soft); }
+  .box { border-left: 1px solid var(--rule); display: grid; place-items: center; }
+  .box svg { width: 38px; height: 38px; } .box path { fill: none; stroke: var(--pen); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 46; stroke-dashoffset: 46; }
+  .row.on { background: var(--pen-bg); } .row.on path { stroke-dashoffset: 0; transition: stroke-dashoffset .14s; } .row.on path + path { transition-delay: .1s; }
+  .row.full { color: #7C8981; cursor: default; }
+
+  .foot { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--rule); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .count { display: flex; justify-content: space-between; margin-bottom: 8px; } .count b { color: var(--pen); }
+  .picked { list-style: none; margin: 12px 0 0; padding: 0; } .picked li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 600; font-size: 19px; }
+  .picked span { font: 600 19px/1.5 Pridi, serif; min-width: 30px; color: var(--pen); } .picked small { font-weight: 400; color: var(--soft); font-size: 15px; display: block; }
+  .wait { text-align: center; padding: 56px 16px; color: var(--soft); } .wait i { display: block; width: 34px; height: 34px; margin: 0 auto 14px; border: 4px solid var(--rule); border-top-color: var(--wood); border-radius: 50%; animation: r .9s linear infinite; }
+  @keyframes r { to { transform: rotate(1turn); } }
+  @media (prefers-reduced-motion: reduce) { .wait i { animation-duration: 4s; } .row.on path { transition: none; } }
+</style>
+</head>
+<body>
+<header><div id="head"></div></header>
+<main id="main" aria-live="polite"></main>
+<div id="foot"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+let me = null;        // ข้อมูลจากเซิร์ฟเวอร์ล่าสุด
+let picks = {};       // { voteId: [เลข] } เก็บในหน้านี้เท่านั้น
+let sending = false;
+
+/** สร้าง element — ข้อความทุกตัวใส่ผ่าน textContent จึงไม่มีทางกลายเป็น HTML */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (k.startsWith('on')) el[k] = v; else if (v === true) el.setAttribute(k, ''); else if (v !== false && v != null) el.setAttribute(k, v);
+  });
+  kids.flat().filter((k) => k != null && k !== false && k !== '').forEach((k) => el.append(k));
+  return el;
+}
+function page(title, sub, back, kids, foot) {
+  $('head').replaceChildren(...[back && h('button', { onclick: back }, '‹ กลับ'), h('h1', {}, title), sub && h('p', {}, sub)].filter(Boolean));
+  $('main').replaceChildren(...kids.filter(Boolean));
+  $('main').className = foot ? 'footed' : '';
+  $('foot').replaceChildren(...(foot ? [h('div', { class: 'foot' }, h('div', {}, foot))] : []));
+  window.scrollTo(0, 0);
+}
+const wait = (text) => page('โหวตพนักงานดีเด่น SKS', '', null, [h('div', { class: 'wait' }, h('i'), text)]);
+
+/* ---------- คุยกับเซิร์ฟเวอร์ ---------- */
+class ApiError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+async function api(action, extra) {
+  let data;
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({}, extra, { action, idToken: liff.getIDToken() })),
+    });
+    data = await res.json();
+  } catch (e) {
+    throw new ApiError('NET', 'เชื่อมต่อไม่ได้ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้ง');
+  }
+  if (data.ok) return data;
+  if (data.code === 'TOKEN' && !liff.isInClient() && sget('relogin') !== '1') { sset('relogin', '1'); relogin(); return new Promise(() => {}); }
+  throw new ApiError(data.code, data.error || 'เกิดข้อผิดพลาด');
+}
+function tokenFresh() { try { const d = liff.getDecodedIDToken(); return !!d && d.exp * 1000 > Date.now() + 60000; } catch (e) { return false; } }
+function relogin() { try { liff.logout(); } catch (e) { /* ยังไม่ได้ล็อกอิน */ } liff.login({ redirectUri: location.href }); }
+function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* เบราว์เซอร์ปิดไว้ */ } }
+
+async function start() {
+  wait('กำลังเปิดหน้าโหวต…');
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    if (!liff.isInClient() && !tokenFresh()) { relogin(); return; } // เปิดบนคอม token เก่าอาจหมดอายุแล้ว
+    me = await api('me');
+    sset('relogin', '');
+    me.bound ? home() : bind();
+  } catch (e) { failed(e); }
+}
+function failed(e) {
+  console.error(e);
+  const token = e.code === 'TOKEN';
+  page('เปิดหน้าโหวตไม่ได้', '', null, [h('div', { class: 'sheet' },
+    h('p', {}, e instanceof ApiError ? e.message : 'เปิดผ่าน LINE ไม่สำเร็จ กรุณาลองอีกครั้ง'),
+    token ? h('button', { class: 'btn', onclick: () => (liff.isInClient() ? liff.closeWindow() : relogin()) }, liff.isInClient() ? 'ปิดหน้านี้' : 'ล็อกอินใหม่')
+      : h('button', { class: 'btn', onclick: start }, 'ลองอีกครั้ง'))]);
+}
+
+/* ---------- ครั้งแรก: ใส่รหัสส่วนตัว ---------- */
+function bind(error, typed) {
+  const input = h('input', { class: 'code', id: 'code', maxlength: 9, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'XXX-XXX', value: typed || '' });
+  const send = async (ev) => {
+    ev.preventDefault();
+    if (sending) return;
+    if (input.value.replace(/[^0-9a-z]/gi, '').length < 6) { bind('รหัสมี 6 ตัว กรุณาใส่ให้ครบ', input.value); return; }
+    const code = input.value;
+    sending = true; wait('กำลังตรวจรหัส…');
+    try { me = await api('bind', { code }); home(); } catch (e) { e.code === 'TOKEN' ? failed(e) : bind(e.message, e.code === 'NET' || e.code === 'BUSY' ? code : ''); } finally { sending = false; }
+  };
+  page('ใส่รหัสส่วนตัว', 'ทำครั้งแรกครั้งเดียว', null, [
+    h('p', { class: 'err', role: 'alert' }, error),
+    h('form', { class: 'sheet', onsubmit: send },
+      h('label', { for: 'code' }, 'รหัส 6 ตัวที่ได้รับทาง LINE แชตส่วนตัว'), input,
+      h('button', { class: 'btn' }, 'ยืนยันรหัส'),
+      h('p', { class: 'soft' }, 'รหัสนี้ผูกกับ LINE เครื่องนี้เท่านั้น อย่าให้คนอื่นใช้ ถ้ายังไม่ได้รับรหัส กรุณาแจ้งผู้ดูแล'))]);
+  input.focus();
+}
+
+/* ---------- หน้าแรก: โหวตที่มีสิทธิ์ ---------- */
+function home(notice) {
+  const card = (v) => {
+    const open = v.state === 'open';
+    const text = { done: `คุณโหวตแล้ว ระบบยึดรอบที่ 1 (${v.votedAt})`, not_yet: `เปิดโหวต ${v.opensAt}`, closed: 'ปิดโหวตแล้ว', not_ready: 'ยังไม่พร้อม กรุณารอผู้ดูแลแจ้ง',
+      open: `เลือกได้ไม่เกิน ${v.max} คน ปิดรับ ${v.closesAt}` }[v.state];
+    return h('section', { class: 'sheet' }, h('h2', {}, v.title), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
+      open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต'));
+  };
+  const all = me.votes.every((v) => v.state === 'done');
+  page(all ? 'โหวตครบแล้ว ขอบคุณครับ' : `สวัสดี ${me.name}`, all ? me.name : 'โหวตพนักงานดีเด่น SKS', null, [
+    me.testing && h('p', { class: 'err' }, 'โหมดทดลอง ผลที่ส่งตอนนี้ไม่นับจริง'),
+    h('p', { class: 'err', role: 'alert' }, notice),
+    ...me.votes.map(card)]);
+}
+
+/* ---------- บัตรโหวต ---------- */
+function ballot(v) {
+  const chosen = picks[v.id] = (picks[v.id] || []).filter((no) => v.candidates.some((c) => c.no === no));
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const cross = () => { const s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('aria-hidden', 'true');
+    ['M6 7 L34 33', 'M33 6 L7 34'].forEach((d) => { const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d); s.append(p); }); return s; };
+  const rows = [];
+  const byDept = v.id === 1; // โหวต 1 แยกตามแผนก โหวต 2 เป็นรายชื่อเดียว
+  const row = (c) => {
+    const input = h('input', { type: 'checkbox', 'aria-label': `เบอร์ ${c.no} ${c.name}`, onchange: () => {
+      const i = chosen.indexOf(c.no);
+      if (i >= 0) chosen.splice(i, 1); else if (chosen.length < v.max) chosen.push(c.no);
+      paint();
+    } });
+    const el = h('label', { class: 'row' }, h('span', { class: 'no' }, String(c.no)), h('span', { class: 'who' }, c.name, !byDept && c.dept && h('small', {}, c.dept)), h('span', { class: 'box' }, cross()), input);
+    rows.push({ c, el, input });
+    return el;
+  };
+  const kids = [h('section', { class: 'sheet' }, h('h2', {}, `เลือกได้ไม่เกิน ${v.max} คน`),
+    h('ul', { class: 'rules' }, h('li', {}, 'แตะชื่อเพื่อกากบาท แตะซ้ำเพื่อยกเลิก'), h('li', {}, 'งดโหวตให้ญาติของตัวเอง'), h('li', {}, 'โหวตได้ครั้งเดียว ส่งแล้วแก้ไม่ได้')))];
+  if (byDept) {
+    const names = [...new Set(v.candidates.map((c) => c.dept))];
+    names.forEach((d) => kids.push(h('div', { class: 'dept' }, d || 'อื่น ๆ'), h('div', { class: 'ballot' }, v.candidates.filter((c) => c.dept === d).map(row))));
+  } else kids.push(h('div', { class: 'ballot' }, v.candidates.map(row)));
+  const count = h('div', { class: 'count' });
+  const next = h('button', { class: 'btn', onclick: () => confirmPage(v) }, 'ตรวจก่อนส่ง');
+  const paint = () => {
+    const full = chosen.length >= v.max;
+    rows.forEach(({ c, el, input }) => { const on = chosen.includes(c.no); input.checked = on; input.disabled = full && !on; el.className = 'row' + (on ? ' on' : full ? ' full' : ''); });
+    count.replaceChildren(h('span', {}, 'เลือกแล้ว ', h('b', {}, `${chosen.length} จาก ${v.max} คน`)), h('span', { class: 'soft' }, full ? 'ครบแล้ว' : ''));
+    next.disabled = !chosen.length;
+  };
+  page(v.title, me.testing ? 'โหมดทดลอง ไม่นับจริง' : '', () => home(), kids, [count, next]);
+  paint();
+}
+
+/* ---------- ตรวจแล้วส่ง ---------- */
+function confirmPage(v, error) {
+  const list = picks[v.id].map((no) => v.candidates.find((c) => c.no === no)).sort((a, b) => a.no - b.no);
+  const left = v.max - list.length;
+  page('ตรวจก่อนส่ง', v.title, () => ballot(v), [
+    h('p', { class: 'err', role: 'alert' }, error),
+    h('section', { class: 'sheet' }, h('h2', {}, `คุณเลือก ${list.length} คน`),
+      h('ul', { class: 'picked' }, list.map((c) => h('li', {}, h('span', {}, String(c.no)), h('div', {}, c.name, c.dept && h('small', {}, c.dept))))),
+      left > 0 && h('p', { class: 'soft' }, `เลือกเพิ่มได้อีก ${left} คน ถ้าต้องการให้กดกลับไปแก้`)),
+    h('section', { class: 'sheet' }, h('p', { style: 'margin:0' }, h('b', {}, 'ส่งแล้วแก้ไม่ได้ '), 'ผู้ดูแลระบบเท่านั้นที่เห็นบัตรรายใบ บริษัทประกาศเฉพาะผู้ได้รางวัล')),
+  ], [h('button', { class: 'btn', onclick: () => send(v) }, 'ส่งโหวต'), h('button', { class: 'btn plain', onclick: () => ballot(v) }, 'กลับไปแก้')]);
+}
+async function send(v) {
+  if (sending) return;
+  sending = true;
+  wait('กำลังส่งโหวต กรุณาอย่าปิดหน้านี้…');
+  const body = { voteId: v.id, picks: picks[v.id], ver: me.ver };
+  try {
+    let r;
+    try { r = await api('vote', body); } catch (e) { if (e.code !== 'BUSY') throw e; r = await api('vote', body); } // คนส่งพร้อมกันมาก ลองให้อีกครั้ง
+    Object.assign(v, { state: 'done', votedAt: r.votedAt, candidates: [] });
+    home();
+  } catch (e) {
+    if (e.code === 'STALE') { picks = {}; try { me = await api('me'); home(e.message); } catch (e2) { failed(e2); } return; }
+    // เน็ตหลุดตอนส่ง: บัตรอาจถึงแล้ว ให้ถามเซิร์ฟเวอร์ก่อนบอกให้ส่งใหม่
+    if (['NET', 'SYSTEM', 'ALREADY', 'CLOSED'].includes(e.code)) {
+      try {
+        me = await api('me');
+        const now = me.votes.find((x) => x.id === v.id);
+        if (now.state !== 'open') { home(e.code === 'CLOSED' ? e.message : ''); return; }
+        v = now;
+      } catch (e2) { /* ยังต่อไม่ได้ แสดงข้อความเดิม */ }
+    }
+    e.code === 'TOKEN' ? failed(e) : confirmPage(v, e.message);
+  } finally { sending = false; }
+}
+start();
+</script>
+</body>
+</html>
