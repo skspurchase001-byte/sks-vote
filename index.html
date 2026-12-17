@@ -160,10 +160,11 @@ function home(notice) {
     return h('section', { class: 'sheet' }, h('h2', {}, v.title), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
       open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต'));
   };
-  const all = me.votes.every((v) => v.state === 'done');
+  const all = me.votes.length && me.votes.every((v) => v.state === 'done');
   page(all ? 'โหวตครบแล้ว ขอบคุณครับ' : `สวัสดี ${me.name}`, all ? me.name : 'โหวตพนักงานดีเด่น SKS', null, [
     me.testing && h('p', { class: 'err' }, 'โหมดทดลอง ผลที่ส่งตอนนี้ไม่นับจริง'),
     h('p', { class: 'err', role: 'alert' }, notice),
+    !me.votes.length && h('section', { class: 'sheet' }, h('h2', {}, 'คุณไม่ต้องโหวตครั้งนี้'), h('p', { class: 'soft' }, 'โหวตนี้เปิดให้หัวหน้างาน เสมียน และผู้บริหารเท่านั้น ถ้าคิดว่าคุณควรมีสิทธิ์ กรุณาแจ้งผู้ดูแล')),
     ...me.votes.map(card)]);
 }
 
