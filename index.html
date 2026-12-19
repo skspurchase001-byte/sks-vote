@@ -16,7 +16,7 @@
 <style>
   :root { --paper: #fff; --ground: #E9EEEA; --ink: #17251E; --soft: #55645B; --rule: #C9D3CC;
     --wood: #1D5B41; --wood-d: #14432F; --pen: #1C3FAA; --pen-bg: #EEF2FF; --bad: #A8231B; --bad-bg: #FCEDEB; }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; }
   html, body { margin: 0; }
   body { background: var(--ground); color: var(--ink); font: 17px/1.5 Sarabun, system-ui, sans-serif; -webkit-text-size-adjust: 100%; min-height: 100vh; }
   h1, h2 { font-family: Pridi, Sarabun, serif; font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
@@ -24,7 +24,7 @@
   header > div, main, .foot > div { max-width: 560px; margin: 0 auto; }
   header h1 { font-size: 21px; } header p { margin: 2px 0 0; font-size: 15px; color: #D5E6DC; }
   header button { border: 0; background: none; color: #fff; font: inherit; font-size: 16px; padding: 8px 12px 8px 0; min-height: 44px; cursor: pointer; }
-  main { padding: 14px 12px 24px; } main.footed { padding-bottom: 150px; }
+  main { padding: 14px 12px 24px; } main.footed { padding-bottom: 180px; }
   .sheet { background: var(--paper); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
   .sheet h2 { font-size: 19px; } .sheet p { margin: 8px 0 0; }
   .soft { color: var(--soft); font-size: 15px; }
@@ -39,6 +39,7 @@
   .done { color: var(--wood); font-weight: 700; }
 
   /* บัตรโหวต: เลข | ชื่อ | ช่องกากบาท */
+  .find { display: block; width: 100%; min-height: 52px; margin-top: 14px; padding: 10px 14px; border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); font: 17px/1.4 Sarabun, sans-serif; } .find:focus { outline: 3px solid #E0A100; outline-offset: 1px; }
   .dept { font: 600 16px/1.3 Pridi, Sarabun, serif; padding: 14px 4px 6px; color: var(--wood-d); }
   .ballot { background: var(--paper); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
   .row { display: grid; grid-template-columns: 48px 1fr 64px; align-items: stretch; min-height: 60px; cursor: pointer; position: relative; }
@@ -52,7 +53,7 @@
   .row.full { color: #7C8981; cursor: default; }
 
   .foot { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--rule); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
-  .count { display: flex; justify-content: space-between; margin-bottom: 8px; } .count b { color: var(--pen); }
+  .count { margin-bottom: 8px; } .count b { color: var(--pen); } .count span { display: block; } .count .soft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 23px; }
   .picked { list-style: none; margin: 12px 0 0; padding: 0; } .picked li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 600; font-size: 19px; }
   .picked span { font: 600 19px/1.5 Pridi, serif; min-width: 30px; color: var(--pen); } .picked small { font-weight: 400; color: var(--soft); font-size: 15px; display: block; }
   .wait { text-align: center; padding: 56px 16px; color: var(--soft); } .wait i { display: block; width: 34px; height: 34px; margin: 0 auto 14px; border: 4px solid var(--rule); border-top-color: var(--wood); border-radius: 50%; animation: r .9s linear infinite; }
@@ -138,20 +139,21 @@ function notYet() {
     h('button', { class: 'btn', onclick: start }, 'ลองอีกครั้ง'))]);
 }
 
-/* ---------- หน้าแรก: โหวตที่มีสิทธิ์ ---------- */
+/* ---------- หน้าแรก: กลุ่มที่มีสิทธิ์โหวต ---------- */
+const titleOf = (v) => `กลุ่ม ${v.id}: ${v.title}`;
 function home(notice) {
   const card = (v) => {
     const open = v.state === 'open';
     const text = { done: `คุณโหวตแล้ว ระบบยึดรอบที่ 1 (${v.votedAt})`, not_yet: `เปิดโหวต ${v.opensAt}`, closed: 'ปิดโหวตแล้ว', not_ready: 'ยังไม่พร้อม กรุณารอผู้ดูแลแจ้ง',
-      open: `เลือกได้ไม่เกิน ${v.max} คน ปิดรับ ${v.closesAt}` }[v.state];
-    return h('section', { class: 'sheet' }, h('h2', {}, v.title), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
+      open: `${v.awards ? `มี ${v.awards} รางวัล · ` : ''}เลือกได้ไม่เกิน ${v.max} คน · ปิดรับ ${v.closesAt}` }[v.state];
+    return h('section', { class: 'sheet' }, h('h2', {}, titleOf(v)), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
       open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต'));
   };
   const all = me.votes.length && me.votes.every((v) => v.state === 'done');
   page(all ? 'โหวตครบแล้ว ขอบคุณครับ' : `สวัสดี ${me.name}`, all ? me.name : 'โหวตพนักงานดีเด่น SKS', null, [
     me.testing && h('p', { class: 'err' }, 'โหมดทดลอง ผลที่ส่งตอนนี้ไม่นับจริง'),
     h('p', { class: 'err', role: 'alert' }, notice),
-    !me.votes.length && h('section', { class: 'sheet' }, h('h2', {}, 'คุณไม่ต้องโหวตครั้งนี้'), h('p', { class: 'soft' }, 'โหวตนี้เปิดให้หัวหน้างาน เสมียน และผู้บริหารเท่านั้น ถ้าคิดว่าคุณควรมีสิทธิ์ กรุณาแจ้งผู้ดูแล')),
+    !me.votes.length && h('section', { class: 'sheet' }, h('h2', {}, 'คุณไม่ต้องโหวตครั้งนี้'), h('p', { class: 'soft' }, 'โหวตนี้เปิดให้หัวหน้างาน เสมียน ธุรการ และผู้บริหารเท่านั้น ถ้าคิดว่าคุณควรมีสิทธิ์ กรุณาแจ้งผู้ดูแล')),
     ...me.votes.map(card)]);
 }
 
@@ -162,7 +164,7 @@ function ballot(v) {
   const cross = () => { const s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('aria-hidden', 'true');
     ['M6 7 L34 33', 'M33 6 L7 34'].forEach((d) => { const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d); s.append(p); }); return s; };
   const rows = [];
-  const byDept = v.id === 1; // โหวต 1 แยกตามแผนก โหวต 2 เป็นรายชื่อเดียว
+  const byDept = v.id === 1; // กลุ่ม 1 แยกตามแผนก กลุ่ม 2 เป็นรายชื่อเดียว
   const row = (c) => {
     const input = h('input', { type: 'checkbox', 'aria-label': `เบอร์ ${c.no} ${c.name}`, onchange: () => {
       const i = chosen.indexOf(c.no);
@@ -175,19 +177,37 @@ function ballot(v) {
   };
   const kids = [h('section', { class: 'sheet' }, h('h2', {}, `เลือกได้ไม่เกิน ${v.max} คน`),
     h('ul', { class: 'rules' }, h('li', {}, 'แตะชื่อเพื่อกากบาท แตะซ้ำเพื่อยกเลิก'), h('li', {}, 'งดโหวตให้ญาติของตัวเอง'), h('li', {}, 'โหวตได้ครั้งเดียว ส่งแล้วแก้ไม่ได้')))];
-  if (byDept) {
-    const names = [...new Set(v.candidates.map((c) => c.dept))];
-    names.forEach((d) => kids.push(h('div', { class: 'dept' }, d || 'อื่น ๆ'), h('div', { class: 'ballot' }, v.candidates.filter((c) => c.dept === d).map(row))));
-  } else kids.push(h('div', { class: 'ballot' }, v.candidates.map(row)));
+  const blocks = []; // [หัวข้อแผนก, กล่องรายชื่อ, แถวในกล่อง]
+  const block = (title, list) => {
+    const from = rows.length;
+    const box = h('div', { class: 'ballot' }, list.map(row));
+    const head = title && h('div', { class: 'dept' }, title);
+    blocks.push([head, box, rows.slice(from)]);
+    kids.push(...[head, box].filter(Boolean));
+  };
+  const none = h('p', { class: 'soft', hidden: true }, 'ไม่พบชื่อนี้ ลองพิมพ์แค่บางส่วนของชื่อ');
+  if (v.candidates.length > 25) { // รายชื่อยาว พิมพ์หาได้ ไม่ต้องเลื่อน
+    kids[0].append(h('input', { class: 'find', type: 'search', placeholder: 'ค้นหาชื่อหรือเบอร์', 'aria-label': 'ค้นหาชื่อหรือเบอร์', autocomplete: 'off', oninput: (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      blocks.forEach(([head, box, list]) => {
+        list.forEach(({ c, el }) => { el.hidden = !!q && String(c.no) !== q && !c.name.toLowerCase().includes(q); });
+        const empty = list.every(({ el }) => el.hidden);
+        box.hidden = empty; if (head) head.hidden = empty;
+      });
+      none.hidden = !rows.every(({ el }) => el.hidden);
+    } }), none);
+  }
+  if (byDept) [...new Set(v.candidates.map((c) => c.dept))].forEach((d) => block(d || 'อื่น ๆ', v.candidates.filter((c) => c.dept === d)));
+  else block('', v.candidates);
   const count = h('div', { class: 'count' });
   const next = h('button', { class: 'btn', onclick: () => confirmPage(v) }, 'ตรวจก่อนส่ง');
   const paint = () => {
     const full = chosen.length >= v.max;
     rows.forEach(({ c, el, input }) => { const on = chosen.includes(c.no); input.checked = on; input.disabled = full && !on; el.className = 'row' + (on ? ' on' : full ? ' full' : ''); });
-    count.replaceChildren(h('span', {}, 'เลือกแล้ว ', h('b', {}, `${chosen.length} จาก ${v.max} คน`)), h('span', { class: 'soft' }, full ? 'ครบแล้ว' : ''));
+    count.replaceChildren(h('span', {}, 'เลือกแล้ว ', h('b', {}, `${chosen.length} จาก ${v.max} คน`)), h('span', { class: 'soft' }, chosen.map((no) => v.candidates.find((c) => c.no === no).name).join(', ')));
     next.disabled = !chosen.length;
   };
-  page(v.title, me.testing ? 'โหมดทดลอง ไม่นับจริง' : '', () => home(), kids, [count, next]);
+  page(titleOf(v), me.testing ? 'โหมดทดลอง ไม่นับจริง' : '', () => home(), kids, [count, next]);
   paint();
 }
 
@@ -195,7 +215,7 @@ function ballot(v) {
 function confirmPage(v, error) {
   const list = picks[v.id].map((no) => v.candidates.find((c) => c.no === no)).sort((a, b) => a.no - b.no);
   const left = v.max - list.length;
-  page('ตรวจก่อนส่ง', v.title, () => ballot(v), [
+  page('ตรวจก่อนส่ง', titleOf(v), () => ballot(v), [
     h('p', { class: 'err', role: 'alert' }, error),
     h('section', { class: 'sheet' }, h('h2', {}, `คุณเลือก ${list.length} คน`),
       h('ul', { class: 'picked' }, list.map((c) => h('li', {}, h('span', {}, String(c.no)), h('div', {}, c.name, c.dept && h('small', {}, c.dept))))),
