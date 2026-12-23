@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>โหวตพนักงานดีเด่น SKS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pridi:wght@500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
   // ค่าติดตั้ง 2 ค่า (ไม่ใช่ความลับ) — ดูวิธีหาในคู่มือติดตั้ง
   const LIFF_ID = '2013224069-Ycu0gMjN';
@@ -14,51 +14,60 @@
 </script>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-  :root { --paper: #fff; --ground: #E9EEEA; --ink: #17251E; --soft: #55645B; --rule: #C9D3CC;
-    --wood: #1D5B41; --wood-d: #14432F; --pen: #1C3FAA; --pen-bg: #EEF2FF; --bad: #A8231B; --bad-bg: #FCEDEB; }
+  /* ธีมเดียวกับปุ่มเมนูใน LINE OA "SKS แจ้งข่าวพนักงาน": หมู่บ้านไม้ปีใหม่ กรอบไม้มีหิมะ ป้ายแดงขอบทอง ตัวอักษร Mali */
+  :root { --berry: #8A2A20; --ribbon: #C0392B; --ribbon-d: #9C2A1E; --gold: #F0C465; --bark: #6E3B1A; --soft: #83552F; --cream: #FFFAF0; --snow: #FBF5EA; --line: #E7C58F; --picked: #FFEFC4; }
   * { box-sizing: border-box; } [hidden] { display: none !important; }
   html, body { margin: 0; }
-  body { background: var(--ground); color: var(--ink); font: 17px/1.5 Sarabun, system-ui, sans-serif; -webkit-text-size-adjust: 100%; min-height: 100vh; }
-  h1, h2 { font-family: Pridi, Sarabun, serif; font-weight: 600; line-height: 1.3; margin: 0; text-wrap: balance; }
-  header { background: var(--wood); color: #fff; padding: 16px 16px 18px; }
+  body { background: linear-gradient(var(--snow), #F3E3C6) fixed var(--snow); color: var(--bark); font: 600 17px/1.55 Mali, 'Noto Sans Thai', system-ui, sans-serif; -webkit-text-size-adjust: 100%; min-height: 100vh; }
+  h1, h2 { font-weight: 700; line-height: 1.4; margin: 0; color: var(--berry); text-wrap: balance; }
   header > div, main, .foot > div { max-width: 560px; margin: 0 auto; }
-  header h1 { font-size: 21px; } header p { margin: 2px 0 0; font-size: 15px; color: #D5E6DC; }
+  header { background: var(--berry); border-bottom: 3px solid var(--gold); padding: 8px 16px 12px; }
+  header h1 { font-size: 21px; color: #fff; } header p { margin: 0; font-size: 15px; color: #FBE3C4; }
   header button { border: 0; background: none; color: #fff; font: inherit; font-size: 16px; padding: 8px 12px 8px 0; min-height: 44px; cursor: pointer; }
-  main { padding: 14px 12px 24px; } main.footed { padding-bottom: 180px; }
-  .sheet { background: var(--paper); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
-  .sheet h2 { font-size: 19px; } .sheet p { margin: 8px 0 0; }
+  /* หน้าแรก: ภาพเดียวกับครึ่งบนของปุ่มเมนู ชื่ออยู่บนพื้นหิมะใต้ภาพ */
+  header.hero { background: none; border: 0; padding: 0; text-align: center; }
+  header.hero > div { background: url(img/vote-head.jpg) top center / 100% auto no-repeat; padding: 45% 16px 0; }
+  .hero h1 { font-size: 27px; color: var(--berry); -webkit-text-stroke: 7px #FFFBF3; paint-order: stroke fill; overflow-wrap: anywhere; }
+  .hero p { display: inline-block; margin-top: 4px; font-weight: 700; font-size: 16px; line-height: 1.5; color: #fff; background: var(--ribbon); border: 2px solid var(--gold); border-radius: 99px; padding: 5px 20px 2px; }
+  main { padding: 16px 12px 24px; } main.footed { padding-bottom: 190px; }
+  .sheet { background: var(--cream); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 14px; }
+  .sheet h2 { font-size: 19px; } .sheet p { margin: 6px 0 0; }
+  .wood { position: relative; margin: 26px 0 0; border-radius: 24px; padding: 8px; border: 2px solid #B77B3E; background: repeating-linear-gradient(94deg, #0000 0 11px, #9a5a2418 11px 12.5px, #0000 12.5px 23px, #9a5a2412 23px 24px), linear-gradient(#EBC58A, #D39E5B); }
+  .wood .sheet { margin: 0; border-width: 1.5px; border-radius: 17px; padding: 20px 14px 14px; text-align: center; }
+  .snow { position: absolute; top: -10px; left: 14px; width: calc(100% - 28px); height: 24px; }
   .soft { color: var(--soft); font-size: 15px; }
-  .rules { margin: 10px 0 0; padding-left: 20px; font-size: 15px; color: var(--soft); } .rules li + li { margin-top: 3px; }
-  .btn { display: block; width: 100%; border: 0; border-radius: 6px; background: var(--wood); color: #fff; font: 600 18px/1.3 Sarabun, sans-serif; padding: 14px 16px; min-height: 54px; cursor: pointer; }
-  .btn:active { background: var(--wood-d); } .btn:disabled { background: #A9B5AE; cursor: default; }
-  .btn.plain { background: #fff; color: var(--wood); box-shadow: inset 0 0 0 1.5px var(--wood); }
-  .btn + .btn { margin-top: 10px; } p + .btn, .rules + .btn { margin-top: 14px; }
-  button:focus-visible { outline: 3px solid #E0A100; outline-offset: 2px; }
-  .row:has(input:focus-visible) { outline: 3px solid #E0A100; outline-offset: -3px; }
-  .err { background: var(--bad-bg); color: var(--bad); border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; font-weight: 600; } .err:empty { display: none; }
-  .done { color: var(--wood); font-weight: 700; }
+  .rules { margin: 8px 0 0; padding-left: 20px; font-size: 15px; color: var(--soft); } .rules li + li { margin-top: 2px; }
+  .btn { display: block; width: 100%; border: 2px solid var(--gold); border-radius: 99px; background: var(--ribbon); color: #fff; font: 700 19px/1.4 Mali, sans-serif; padding: 11px 16px 9px; min-height: 54px; cursor: pointer; }
+  .btn:active { background: var(--ribbon-d); } .btn:disabled { background: #D9C6A5; border-color: #D9C6A5; color: #6E5A3E; cursor: default; }
+  .btn.plain { background: var(--cream); color: var(--ribbon); border-color: var(--ribbon); }
+  .btn + .btn { margin-top: 10px; } p + .btn, .rules + .btn { margin-top: 12px; }
+  button:focus-visible, .find:focus { outline: 3px solid var(--bark); outline-offset: 2px; }
+  .row:has(input:focus-visible) { outline: 3px solid var(--bark); outline-offset: -3px; }
+  .err { background: #FDE9E4; color: #9C1F14; border: 2px solid #E9A79B; border-radius: 14px; padding: 9px 14px; margin: 0 0 12px; font-weight: 700; } .err:empty { display: none; }
+  .done { color: #2A6145; font-weight: 700; }
 
-  /* บัตรโหวต: เลข | ชื่อ | ช่องกากบาท */
-  .find { display: block; width: 100%; min-height: 52px; margin-top: 14px; padding: 10px 14px; border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); font: 17px/1.4 Sarabun, sans-serif; } .find:focus { outline: 3px solid #E0A100; outline-offset: 1px; }
-  .dept { font: 600 16px/1.3 Pridi, Sarabun, serif; padding: 14px 4px 6px; color: var(--wood-d); }
-  .ballot { background: var(--paper); border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); }
-  .row { display: grid; grid-template-columns: 48px 1fr 64px; align-items: stretch; min-height: 60px; cursor: pointer; position: relative; }
-  .row + .row { border-top: 1px solid var(--rule); }
+  /* บัตรโหวต: เลข | ชื่อ | ดาว */
+  .find { display: block; width: 100%; min-height: 52px; margin-top: 12px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 99px; background: #fff; color: var(--bark); font: 600 17px/1.4 Mali, sans-serif; } .find::placeholder { color: var(--soft); opacity: 1; }
+  .dept { font-weight: 700; font-size: 17px; line-height: 1.4; padding: 10px 6px 6px; color: var(--berry); }
+  .ballot { background: var(--cream); border-radius: 18px; overflow: hidden; border: 2px solid var(--line); margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 50px 1fr 62px; align-items: stretch; min-height: 60px; cursor: pointer; position: relative; }
+  .row + .row { border-top: 1.5px solid #F0DDB9; }
   .row input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .no { display: grid; place-items: center; font: 600 20px/1 Pridi, serif; background: #F1F4F2; border-right: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
-  .who { padding: 9px 12px; align-self: center; font-weight: 600; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; } .who small { display: block; font-weight: 400; font-size: 14px; color: var(--soft); }
-  .box { border-left: 1px solid var(--rule); display: grid; place-items: center; }
-  .box svg { width: 38px; height: 38px; } .box path { fill: none; stroke: var(--pen); stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 46; stroke-dashoffset: 46; }
-  .row.on { background: var(--pen-bg); } .row.on path { stroke-dashoffset: 0; transition: stroke-dashoffset .14s; } .row.on path + path { transition-delay: .1s; }
-  .row.full { color: #7C8981; cursor: default; }
+  .no { display: grid; place-items: center; font-weight: 700; font-size: 20px; line-height: 1; background: #F7E6C4; font-variant-numeric: tabular-nums; }
+  .who { padding: 9px 12px; align-self: center; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; } .who small { display: block; font-size: 14px; color: var(--soft); }
+  .box { display: grid; place-items: center; } .box svg { width: 42px; height: 42px; }
+  .box path { fill: #fff; stroke: #D9BD8B; stroke-width: 4; stroke-linejoin: round; } .box g { opacity: 0; } .box g path { stroke: none; }
+  .row.on { background: var(--picked); } .row.on .no { background: var(--ribbon); color: #fff; }
+  .row.on .box > svg > path { fill: #E9B540; stroke: #B9781F; } .row.on .box g { opacity: 1; } .row.on svg { animation: pop .22s ease-out; }
+  .row.full { color: #8B7355; cursor: default; } .row.full .box { opacity: .45; }
 
-  .foot { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--rule); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
-  .count { margin-bottom: 8px; } .count b { color: var(--pen); } .count span { display: block; } .count .soft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 23px; }
-  .picked { list-style: none; margin: 12px 0 0; padding: 0; } .picked li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-weight: 600; font-size: 19px; }
-  .picked span { font: 600 19px/1.5 Pridi, serif; min-width: 30px; color: var(--pen); } .picked small { font-weight: 400; color: var(--soft); font-size: 15px; display: block; }
-  .wait { text-align: center; padding: 56px 16px; color: var(--soft); } .wait i { display: block; width: 34px; height: 34px; margin: 0 auto 14px; border: 4px solid var(--rule); border-top-color: var(--wood); border-radius: 50%; animation: r .9s linear infinite; }
-  @keyframes r { to { transform: rotate(1turn); } }
-  @media (prefers-reduced-motion: reduce) { .wait i { animation-duration: 4s; } .row.on path { transition: none; } }
+  .foot { position: fixed; inset: auto 0 0; background: var(--cream); border-top: 3px solid var(--line); padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .count { margin-bottom: 8px; } .count b { color: var(--ribbon); } .count span { display: block; } .count .soft { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 24px; }
+  .picked { list-style: none; margin: 10px 0 0; padding: 0; } .picked li { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1.5px solid #F0DDB9; font-size: 19px; line-height: 1.4; }
+  .picked span { flex: none; min-width: 40px; height: 40px; padding: 3px 6px 0; border-radius: 99px; display: grid; place-items: center; background: var(--ribbon); color: #fff; font-weight: 700; } .picked small { color: var(--soft); font-size: 15px; display: block; }
+  .wait { text-align: center; padding: 30px 16px; color: var(--soft); } .wait i { display: block; width: 36px; height: 36px; margin: 0 auto 14px; border: 4px solid var(--line); border-top-color: var(--ribbon); border-radius: 50%; animation: r .9s linear infinite; }
+  @keyframes r { to { transform: rotate(1turn); } } @keyframes pop { from { transform: scale(.6); } 60% { transform: scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { .wait i { animation-duration: 4s; } .row.on svg { animation: none; } }
 </style>
 </head>
 <body>
@@ -81,12 +90,22 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 function page(title, sub, back, kids, foot) {
+  document.querySelector('header').className = back ? '' : 'hero';
   $('head').replaceChildren(...[back && h('button', { onclick: back }, '‹ กลับ'), h('h1', {}, title), sub && h('p', {}, sub)].filter(Boolean));
   $('main').replaceChildren(...kids.filter(Boolean));
   $('main').className = foot ? 'footed' : '';
   $('foot').replaceChildren(...(foot ? [h('div', { class: 'foot' }, h('div', {}, foot))] : []));
   window.scrollTo(0, 0);
 }
+/* ของตกแต่งชุดเดียวกับปุ่มเมนูและใบประกาศ */
+const art = (svg) => { const d = document.createElement('div'); d.innerHTML = svg; return d.firstChild; };
+const SNOW = '<svg class="snow" viewBox="0 0 1000 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 Q20 4 80 10 Q170 -6 260 10 Q380 0 480 8 Q600 -6 720 10 Q850 0 930 10 Q990 8 1000 34 Q996 56 960 48 Q930 74 890 46 Q830 40 790 52 Q750 70 720 46 Q600 38 560 50 Q520 66 480 46 Q380 36 330 50 Q290 72 250 46 Q160 38 120 54 Q80 66 50 46 Q4 56 0 34Z" fill="#fff" stroke="#E9EEF0" stroke-width="3"/></svg>';
+const STAR = (() => {
+  const pt = (i) => { const r = i % 2 ? 23 : 46; const t = (i * 36 - 90) * Math.PI / 180; return [50 + r * Math.cos(t), 53 + r * Math.sin(t)].map((v) => v.toFixed(1)).join(' '); };
+  const all = Array.from({ length: 10 }, (_, i) => pt(i));
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M${all.join('L')}Z"/><g>${all.map((a, i) => `<path d="M50 53L${a}L${all[(i + 1) % 10]}Z" style="fill:${i % 2 ? '#E3A937' : '#FBD977'}"/>`).join('')}</g></svg>`;
+})();
+const wood = (card) => h('div', { class: 'wood' }, card, art(SNOW));
 const wait = (text) => page('โหวตพนักงานดีเด่น SKS', '', null, [h('div', { class: 'wait' }, h('i'), text)]);
 
 /* ---------- คุยกับเซิร์ฟเวอร์ ---------- */
@@ -146,8 +165,8 @@ function home(notice) {
     const open = v.state === 'open';
     const text = { done: `คุณโหวตแล้ว ระบบยึดรอบที่ 1 (${v.votedAt})`, not_yet: `เปิดโหวต ${v.opensAt}`, closed: 'ปิดโหวตแล้ว', not_ready: 'ยังไม่พร้อม กรุณารอผู้ดูแลแจ้ง',
       open: `${v.awards ? `มี ${v.awards} รางวัล · ` : ''}เลือกได้ไม่เกิน ${v.max} คน · ปิดรับ ${v.closesAt}` }[v.state];
-    return h('section', { class: 'sheet' }, h('h2', {}, titleOf(v)), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
-      open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต'));
+    return wood(h('section', { class: 'sheet' }, h('h2', {}, titleOf(v)), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
+      open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต')));
   };
   const all = me.votes.length && me.votes.every((v) => v.state === 'done');
   page(all ? 'โหวตครบแล้ว ขอบคุณครับ' : `สวัสดี ${me.name}`, all ? me.name : 'โหวตพนักงานดีเด่น SKS', null, [
@@ -160,9 +179,6 @@ function home(notice) {
 /* ---------- บัตรโหวต ---------- */
 function ballot(v) {
   const chosen = picks[v.id] = (picks[v.id] || []).filter((no) => v.candidates.some((c) => c.no === no));
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const cross = () => { const s = document.createElementNS(svgNS, 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('aria-hidden', 'true');
-    ['M6 7 L34 33', 'M33 6 L7 34'].forEach((d) => { const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d); s.append(p); }); return s; };
   const rows = [];
   const byDept = v.id === 1; // กลุ่ม 1 แยกตามแผนก กลุ่ม 2 เป็นรายชื่อเดียว
   const row = (c) => {
@@ -171,12 +187,12 @@ function ballot(v) {
       if (i >= 0) chosen.splice(i, 1); else if (chosen.length < v.max) chosen.push(c.no);
       paint();
     } });
-    const el = h('label', { class: 'row' }, h('span', { class: 'no' }, String(c.no)), h('span', { class: 'who' }, c.name, !byDept && c.dept && h('small', {}, c.dept)), h('span', { class: 'box' }, cross()), input);
+    const el = h('label', { class: 'row' }, h('span', { class: 'no' }, String(c.no)), h('span', { class: 'who' }, c.name, !byDept && c.dept && h('small', {}, c.dept)), h('span', { class: 'box' }, art(STAR)), input);
     rows.push({ c, el, input });
     return el;
   };
   const kids = [h('section', { class: 'sheet' }, h('h2', {}, `เลือกได้ไม่เกิน ${v.max} คน`),
-    h('ul', { class: 'rules' }, h('li', {}, 'แตะชื่อเพื่อกากบาท แตะซ้ำเพื่อยกเลิก'), h('li', {}, 'งดโหวตให้ญาติของตัวเอง'), h('li', {}, 'โหวตได้ครั้งเดียว ส่งแล้วแก้ไม่ได้')))];
+    h('ul', { class: 'rules' }, h('li', {}, 'แตะชื่อเพื่อติดดาว แตะซ้ำเพื่อเอาออก'), h('li', {}, 'งดโหวตให้ญาติของตัวเอง'), h('li', {}, 'โหวตได้ครั้งเดียว ส่งแล้วแก้ไม่ได้')))];
   const blocks = []; // [หัวข้อแผนก, กล่องรายชื่อ, แถวในกล่อง]
   const block = (title, list) => {
     const from = rows.length;
