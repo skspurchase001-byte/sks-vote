@@ -164,7 +164,7 @@ function home(notice) {
   const card = (v) => {
     const open = v.state === 'open';
     const text = { done: `คุณโหวตแล้ว ระบบยึดรอบที่ 1 (${v.votedAt})`, not_yet: `เปิดโหวต ${v.opensAt}`, closed: 'ปิดโหวตแล้ว', not_ready: 'ยังไม่พร้อม กรุณารอผู้ดูแลแจ้ง',
-      open: `${v.awards ? `มี ${v.awards} รางวัล · ` : ''}เลือกได้ไม่เกิน ${v.max} คน · ปิดรับ ${v.closesAt}` }[v.state];
+      open: `${v.awards ? `มี ${v.awards} รางวัล · ` : ''}เลือกได้ไม่เกิน ${v.max} คน${v.closesAt ? ` · ปิดรับ ${v.closesAt}` : ''}` }[v.state];
     return wood(h('section', { class: 'sheet' }, h('h2', {}, titleOf(v)), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
       open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต')));
   };
