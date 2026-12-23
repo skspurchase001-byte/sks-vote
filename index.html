@@ -254,9 +254,11 @@ async function send(v) {
     // เน็ตหลุดตอนส่ง: บัตรอาจถึงแล้ว ให้ถามเซิร์ฟเวอร์ก่อนบอกให้ส่งใหม่
     if (['NET', 'SYSTEM', 'ALREADY', 'CLOSED'].includes(e.code)) {
       try {
+        const { ver } = me;
         me = await api('me');
         const now = me.votes.find((x) => x.id === v.id);
         if (now.state !== 'open') { home(e.code === 'CLOSED' ? e.message : ''); return; }
+        if (me.ver !== ver) { picks = {}; home('รายชื่อผู้เข้าชิงเปลี่ยนแล้ว กรุณาเลือกใหม่'); return; } // เลขเดิมอาจเป็นคนอื่นแล้ว
         v = now;
       } catch (e2) { /* ยังต่อไม่ได้ แสดงข้อความเดิม */ }
     }
