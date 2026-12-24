@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>โหวตพนักงานดีเด่น SKS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Kantumruy+Pro:wght@600;700&family=Noto+Sans+Myanmar:wght@600;700&display=swap" rel="stylesheet">
 <script>
   // ค่าติดตั้ง 2 ค่า (ไม่ใช่ความลับ) — ดูวิธีหาในคู่มือติดตั้ง
   const LIFF_ID = '2013224069-Ycu0gMjN';
@@ -15,10 +15,10 @@
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
   /* ธีมเดียวกับปุ่มเมนูใน LINE OA "SKS แจ้งข่าวพนักงาน": หมู่บ้านไม้ปีใหม่ กรอบไม้มีหิมะ ป้ายแดงขอบทอง ตัวอักษร Mali */
-  :root { --berry: #8A2A20; --ribbon: #C0392B; --ribbon-d: #9C2A1E; --gold: #F0C465; --bark: #6E3B1A; --soft: #83552F; --cream: #FFFAF0; --snow: #FBF5EA; --line: #E7C58F; --picked: #FFEFC4; }
+  :root { --font: Mali, 'Kantumruy Pro', 'Noto Sans Myanmar', 'Noto Sans Thai', system-ui, sans-serif; --berry: #8A2A20; --ribbon: #C0392B; --ribbon-d: #9C2A1E; --gold: #F0C465; --bark: #6E3B1A; --soft: #83552F; --cream: #FFFAF0; --snow: #FBF5EA; --line: #E7C58F; --picked: #FFEFC4; }
   * { box-sizing: border-box; } [hidden] { display: none !important; }
   html, body { margin: 0; }
-  body { background: linear-gradient(var(--snow), #F3E3C6) fixed var(--snow); color: var(--bark); font: 600 17px/1.55 Mali, 'Noto Sans Thai', system-ui, sans-serif; -webkit-text-size-adjust: 100%; min-height: 100vh; }
+  body { background: linear-gradient(var(--snow), #F3E3C6) fixed var(--snow); color: var(--bark); font: 600 17px/1.55 var(--font); -webkit-text-size-adjust: 100%; min-height: 100vh; }
   h1, h2 { font-weight: 700; line-height: 1.4; margin: 0; color: var(--berry); text-wrap: balance; }
   header > div, main, .foot > div { max-width: 560px; margin: 0 auto; }
   header { background: var(--berry); border-bottom: 3px solid var(--gold); padding: 8px 16px 12px; }
@@ -36,20 +36,28 @@
   .wood .sheet { margin: 0; border-width: 1.5px; border-radius: 17px; padding: 20px 14px 14px; text-align: center; }
   .snow { position: absolute; top: -10px; left: 14px; width: calc(100% - 28px); height: 24px; }
   .invite { margin: 2px 8px 14px; text-align: center; font-weight: 700; font-size: 20px; line-height: 1.45; color: var(--berry); }
-  .invite span { display: inline-block; } .sheet .invite { margin: 0 0 10px; font-size: 18px; }
+  .invite > span { display: inline-block; } .part { display: inline-block; max-width: 100%; } .line { display: block; } .sheet .invite { margin: 0 0 10px; font-size: 18px; }
   .soft { color: var(--soft); font-size: 15px; }
   .rules { margin: 8px 0 0; padding-left: 20px; font-size: 15px; color: var(--soft); } .rules li + li { margin-top: 2px; }
-  .btn { display: block; width: 100%; border: 2px solid var(--gold); border-radius: 99px; background: var(--ribbon); color: #fff; font: 700 19px/1.4 Mali, sans-serif; padding: 11px 16px 9px; min-height: 54px; cursor: pointer; }
+  .btn { display: block; width: 100%; border: 2px solid var(--gold); border-radius: 99px; background: var(--ribbon); color: #fff; font: 700 19px/1.4 var(--font); padding: 11px 16px 9px; min-height: 54px; cursor: pointer; }
   .btn:active { background: var(--ribbon-d); } .btn:disabled { background: #D9C6A5; border-color: #D9C6A5; color: #6E5A3E; cursor: default; }
   .btn.plain { background: var(--cream); color: var(--ribbon); border-color: var(--ribbon); }
   .btn + .btn { margin-top: 10px; } p + .btn, .rules + .btn { margin-top: 12px; }
   button:focus-visible, .find:focus { outline: 3px solid var(--bark); outline-offset: 2px; }
   .row:has(input:focus-visible) { outline: 3px solid var(--bark); outline-offset: -3px; }
+  /* ปุ่มเปลี่ยนภาษา */
+  .langs { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+  .langs button { flex: 1 1 0; max-width: 132px; min-height: 46px; padding: 4px 6px; border: 2px solid var(--line); border-radius: 99px; background: var(--cream); color: var(--bark); font: 700 16px/1.5 var(--font); cursor: pointer; }
+  .langs button[aria-pressed=true] { background: var(--berry); border-color: var(--gold); color: #fff; }
+  /* กัมพูชาและพม่ามีตัวเชิงบนล่างสูงกว่าไทย ต้องเว้นบรรทัดมากกว่า */
+  :lang(km) .invite { font-size: 18px; } :lang(km) .sheet .invite, :lang(my) .sheet .invite { font-size: 16px; } :lang(my) .invite { font-size: 17px; }
+  :lang(km) h1, :lang(km) h2, :lang(km) .invite, :lang(km) .btn, :lang(km) .dept { line-height: 1.65; } :lang(km) .hero h1 { font-size: 24px; } :lang(km) .btn, :lang(km) .hero p { padding-top: 7px; padding-bottom: 7px; }
+  :lang(my) body, body:lang(my) { font-size: 16px; line-height: 1.85; } :lang(my) h1, :lang(my) h2, :lang(my) .invite, :lang(my) .btn, :lang(my) .dept, :lang(my) .hero p { line-height: 1.85; } :lang(my) .hero h1 { font-size: 23px; } :lang(my) .btn { font-size: 17px; padding-top: 7px; padding-bottom: 7px; } :lang(my) .hero p { padding-top: 4px; padding-bottom: 4px; } :lang(my) .count .soft { min-height: 28px; }
   .err { background: #FDE9E4; color: #9C1F14; border: 2px solid #E9A79B; border-radius: 14px; padding: 9px 14px; margin: 0 0 12px; font-weight: 700; } .err:empty { display: none; }
   .done { color: #2A6145; font-weight: 700; }
 
   /* บัตรโหวต: เลข | ชื่อ | ดาว */
-  .find { display: block; width: 100%; min-height: 52px; margin-top: 12px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 99px; background: #fff; color: var(--bark); font: 600 17px/1.4 Mali, sans-serif; } .find::placeholder { color: var(--soft); opacity: 1; }
+  .find { display: block; width: 100%; min-height: 52px; margin-top: 12px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 99px; background: #fff; color: var(--bark); font: 600 17px/1.4 var(--font); } .find::placeholder { color: var(--soft); opacity: 1; }
   .dept { font-weight: 700; font-size: 17px; line-height: 1.4; padding: 10px 6px 6px; color: var(--berry); }
   .ballot { background: var(--cream); border-radius: 18px; overflow: hidden; border: 2px solid var(--line); margin-bottom: 8px; }
   .row { display: grid; grid-template-columns: 50px 1fr 62px; align-items: stretch; min-height: 60px; cursor: pointer; position: relative; }
@@ -78,6 +86,80 @@
 <div id="foot"></div>
 <script>
 const $ = (id) => document.getElementById(id);
+/* ---------- คำที่คนโหวตเห็น 3 ภาษา · คำกัมพูชาและพม่าใช้ชุดเดียวกับโปสเตอร์ปีใหม่ 2570 ---------- */
+const LANGS = { th: 'ไทย', km: 'ខ្មែរ', my: 'မြန်မာ' };
+const SAY = {
+  th: {
+    title: 'โหวตพนักงานดีเด่น SKS', back: '‹ กลับ', opening: 'กำลังเปิดหน้าโหวต…', net: 'เชื่อมต่อไม่ได้ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้ง', oops: 'เกิดข้อผิดพลาด',
+    cantOpen: 'เปิดหน้าโหวตไม่ได้', lineFail: 'เปิดผ่าน LINE ไม่สำเร็จ กรุณาลองอีกครั้ง', close: 'ปิดหน้านี้', login: 'ล็อกอินใหม่', retry: 'ลองอีกครั้ง',
+    noRight: 'ยังไม่ได้เปิดสิทธิ์โหวต', yourLine: 'ชื่อใน LINE ของคุณ', noName: 'ไม่มีชื่อ', askRight: 'ระบบได้รับชื่อนี้แล้ว ถ้าคุณมีสิทธิ์โหวต กรุณาแจ้งผู้ดูแลให้เปิดสิทธิ์ แล้วกดลองอีกครั้ง',
+    group: (id, t) => `กลุ่ม ${id}: ${t}`, invite: ['เลือกคนที่ใช่ จากผลงานที่ทำ', 'ขยัน ทำงานเก่ง'],
+    done: (at) => `คุณโหวตแล้ว ระบบยึดรอบที่ 1 (${at})`, notYet: (at) => `เปิดโหวต ${at}`, closed: 'ปิดโหวตแล้ว', notReady: 'ยังไม่พร้อม กรุณารอผู้ดูแลแจ้ง',
+    awards: (n) => `มี ${n} รางวัล`, upTo: (n) => `เลือกได้ไม่เกิน ${n} คน`, until: (at) => `ปิดรับ ${at}`, start: 'เริ่มโหวต',
+    allDone: 'โหวตครบแล้ว ขอบคุณครับ', hello: (n) => `สวัสดี ${n}`, trial: 'โหมดทดลอง ผลที่ส่งตอนนี้ไม่นับจริง', trialShort: 'โหมดทดลอง ไม่นับจริง',
+    none: 'คุณไม่ต้องโหวตครั้งนี้', noneWhy: 'โหวตนี้เปิดให้หัวหน้างาน เสมียน ธุรการ และผู้บริหารเท่านั้น ถ้าคิดว่าคุณควรมีสิทธิ์ กรุณาแจ้งผู้ดูแล',
+    no: (n) => `เบอร์ ${n}`, rules: ['แตะชื่อเพื่อติดดาว แตะซ้ำเพื่อเอาออก', 'งดโหวตให้ญาติของตัวเอง', 'โหวตได้ครั้งเดียว ส่งแล้วแก้ไม่ได้'],
+    notFound: 'ไม่พบชื่อนี้ ลองพิมพ์แค่บางส่วนของชื่อ', find: 'ค้นหาชื่อหรือเบอร์', other: 'อื่น ๆ', check: 'ตรวจก่อนส่ง', picked: (n, max) => ['เลือกแล้ว ', `${n} จาก ${max} คน`],
+    youPicked: (n) => `คุณเลือก ${n} คน`, more: (n) => `เลือกเพิ่มได้อีก ${n} คน ถ้าต้องการให้กดกลับไปแก้`, final: 'ส่งแล้วแก้ไม่ได้ ', secret: 'ผู้ดูแลระบบเท่านั้นที่เห็นบัตรรายใบ บริษัทประกาศเฉพาะผู้ได้รางวัล',
+    send: 'ส่งโหวต', edit: 'กลับไปแก้', sending: 'กำลังส่งโหวต กรุณาอย่าปิดหน้านี้…', changed: 'รายชื่อผู้เข้าชิงเปลี่ยนแล้ว กรุณาเลือกใหม่',
+  },
+  km: {
+    title: 'បោះឆ្នោតបុគ្គលិកឆ្នើម SKS', back: '‹ ត្រឡប់ក្រោយ', opening: 'កំពុងបើកទំព័របោះឆ្នោត…', net: 'ភ្ជាប់មិនបាន សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្តងទៀត', oops: 'មានបញ្ហាកើតឡើង',
+    cantOpen: 'បើកទំព័របោះឆ្នោតមិនបាន', lineFail: 'បើកតាម LINE មិនបាន សូមសាកម្តងទៀត', close: 'បិទទំព័រនេះ', login: 'ចូលគណនីម្តងទៀត', retry: 'សាកម្តងទៀត',
+    noRight: 'មិនទាន់បានបើកសិទ្ធិបោះឆ្នោតទេ', yourLine: 'ឈ្មោះ LINE របស់អ្នក', noName: 'គ្មានឈ្មោះ', askRight: 'ប្រព័ន្ធបានទទួលឈ្មោះនេះហើយ។ បើអ្នកមានសិទ្ធិបោះឆ្នោត សូមប្រាប់អ្នកគ្រប់គ្រងប្រព័ន្ធឱ្យបើកសិទ្ធិ រួចចុច «សាកម្តងទៀត»',
+    group: (id, t) => `ក្រុមទី ${id}: ${t}`, invite: ['ជ្រើសរើសមនុស្សដែលសក្តិសម តាមស្នាដៃការងារ', 'ឧស្សាហ៍ ធ្វើការពូកែ'],
+    done: (at) => `អ្នកបានបោះឆ្នោតហើយ ប្រព័ន្ធរាប់តែលើកដំបូង (${at})`, notYet: (at) => `បើកបោះឆ្នោត ${at}`, closed: 'ការបោះឆ្នោតបានបិទហើយ', notReady: 'មិនទាន់រួចរាល់ទេ សូមរង់ចាំអ្នកគ្រប់គ្រងប្រព័ន្ធជូនដំណឹង',
+    awards: (n) => `មាន ${n} រង្វាន់`, upTo: (n) => `ជ្រើសរើសបានច្រើនបំផុត ${n} នាក់`, until: (at) => `បិទទទួលនៅ ${at}`, start: 'ចាប់ផ្តើមបោះឆ្នោត',
+    allDone: 'អ្នកបានបោះឆ្នោតគ្រប់ក្រុមហើយ សូមអរគុណ', hello: (n) => `សួស្តី ${n}`, trial: 'នេះគ្រាន់តែជាការសាកល្បង សន្លឹកឆ្នោតដែលផ្ញើឥឡូវនេះនឹងមិនត្រូវបានរាប់ទេ', trialShort: 'ការសាកល្បង នឹងមិនត្រូវបានរាប់ទេ',
+    none: 'អ្នកមិនចាំបាច់បោះឆ្នោតលើកនេះទេ', noneWhy: 'ការបោះឆ្នោតនេះសម្រាប់តែប្រធានក្រុម ស្មៀន បុគ្គលិករដ្ឋបាល និងគណៈគ្រប់គ្រងប៉ុណ្ណោះ។ បើអ្នកគិតថាអ្នកគួរមានសិទ្ធិ សូមប្រាប់អ្នកគ្រប់គ្រងប្រព័ន្ធ',
+    no: (n) => `លេខ ${n}`, rules: ['ចុចលើឈ្មោះដើម្បីដាក់ផ្កាយ ចុចម្តងទៀតដើម្បីដកចេញ', 'សូមកុំបោះឆ្នោតឱ្យសាច់ញាតិរបស់ខ្លួន', 'បោះឆ្នោតបានតែម្តង ផ្ញើហើយកែមិនបានទេ'],
+    notFound: 'រកមិនឃើញឈ្មោះនេះ សូមសាកវាយតែផ្នែកខ្លះនៃឈ្មោះ', find: 'ស្វែងរកឈ្មោះ ឬលេខ', other: 'ផ្សេងៗ', check: 'ពិនិត្យមុនពេលផ្ញើ', picked: (n, max) => ['បានជ្រើសរើស ', `${n} ក្នុងចំណោម ${max} នាក់`],
+    youPicked: (n) => `អ្នកបានជ្រើសរើស ${n} នាក់`, more: (n) => `អាចជ្រើសរើសបាន ${n} នាក់ទៀត បើចង់បន្ថែម សូមចុច «ត្រឡប់ទៅកែ»`, final: 'ផ្ញើហើយកែមិនបានទេ។ ', secret: 'មានតែអ្នកគ្រប់គ្រងប្រព័ន្ធទេដែលឃើញសន្លឹកឆ្នោតនីមួយៗ។ ក្រុមហ៊ុនប្រកាសតែអ្នកទទួលបានរង្វាន់ប៉ុណ្ណោះ',
+    send: 'ផ្ញើសន្លឹកឆ្នោត', edit: 'ត្រឡប់ទៅកែ', sending: 'កំពុងផ្ញើសន្លឹកឆ្នោត សូមកុំបិទទំព័រនេះ…', changed: 'បញ្ជីឈ្មោះបេក្ខជនបានផ្លាស់ប្តូរ សូមជ្រើសរើសម្តងទៀត',
+    time: 'ម៉ោង ', err: { TOKEN: 'ផ្ទៀងផ្ទាត់ជាមួយ LINE មិនបាន សូមបិទទំព័រនេះ រួចបើកម្តងទៀត', CONFIG: 'ប្រព័ន្ធមិនទាន់រៀបចំរួចទេ សូមប្រាប់អ្នកគ្រប់គ្រងប្រព័ន្ធ', UNBOUND: 'LINE នេះមិនទាន់មានសិទ្ធិបោះឆ្នោតទេ សូមប្រាប់អ្នកគ្រប់គ្រងប្រព័ន្ធ', RIGHT: 'អ្នកមិនមានសិទ្ធិក្នុងការបោះឆ្នោតនេះទេ',
+      ALREADY: 'អ្នកបានបោះឆ្នោតហើយ ប្រព័ន្ធរាប់តែលើកដំបូង', CLOSED: 'ពេលនេះមិនទទួលការបោះឆ្នោតទេ សន្លឹកឆ្នោតនេះមិនត្រូវបានរក្សាទុកទេ', STALE: 'ព័ត៌មានបោះឆ្នោតបានផ្លាស់ប្តូរ សូមជ្រើសរើសម្តងទៀត', PICKS: 'ការជ្រើសរើសមិនត្រឹមត្រូវ សូមត្រឡប់ទៅជ្រើសរើសម្តងទៀត',
+      SELF: 'មិនអាចបោះឆ្នោតឱ្យខ្លួនឯងបានទេ', BUSY: 'មានអ្នកប្រើច្រើនក្នុងពេលតែមួយ សូមចុចម្តងទៀត', BAD: 'ប្រព័ន្ធមានបញ្ហា សូមសាកម្តងទៀត', SYSTEM: 'ប្រព័ន្ធមានបញ្ហា សូមសាកម្តងទៀត' },
+    names: { 'พนักงานรายวันและเหมา': 'បុគ្គលិកប្រចាំថ្ងៃ និងបុគ្គលិកម៉ៅការ', 'หัวหน้างาน เสมียน และเจ้าหน้าที่ธุรการ': 'ប្រធានក្រុម ស្មៀន និងបុគ្គលិករដ្ឋបាល' },
+    depts: { ไม้แห้ง: 'ឈើស្ងួត', โรงเลื่อย: 'រោងអារឈើ', ไม้ชิพ: 'កម្ទេចឈើ', คนขับรถโฟล์คลิฟท์: 'អ្នកបើករថយន្ត Forklift', คนขับรถ: 'អ្នកបើកឡាន', คนเกี่ยวไม้: 'អ្នកថ្ពក់ឈើ', ไม้สด: 'ឈើស្រស់', บอยเลอร์: 'ឡចំហាយ', ดูแลสวนยาง: 'ថែទាំចម្ការកៅស៊ូ',
+      'เสมียน / หัวหน้างาน': 'ស្មៀន / ប្រធានក្រុម', เตา: 'ឡ', ช่าง: 'ជាង', การเงิน: 'ហិរញ្ញវត្ថុ', บัญชี: 'គណនេយ្យ', 'ผช.บัญชี': 'ជំនួយការគណនេយ្យ', 'ผช.ขาย': 'ជំនួយការផ្នែកលក់', ฝ่ายจัดซื้อ: 'ផ្នែកទិញ', แม่บ้าน: 'អ្នកសម្អាត' },
+  },
+  my: {
+    title: 'SKS အကောင်းဆုံးဝန်ထမ်း မဲပေးပွဲ', back: '‹ နောက်သို့', opening: 'မဲပေးစာမျက်နှာ ဖွင့်နေသည်…', net: 'ချိတ်ဆက်၍ မရပါ။ အင်တာနက်ကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ', oops: 'အမှားတစ်ခု ဖြစ်သွားသည်',
+    cantOpen: 'မဲပေးစာမျက်နှာ ဖွင့်၍မရပါ', lineFail: 'LINE မှ ဖွင့်၍မရပါ။ ထပ်ကြိုးစားပါ', close: 'ဤစာမျက်နှာကို ပိတ်ပါ', login: 'အကောင့် ပြန်ဝင်ပါ', retry: 'ထပ်ကြိုးစားပါ',
+    noRight: 'မဲပေးခွင့် မဖွင့်ရသေးပါ', yourLine: 'သင့် LINE အမည်', noName: 'အမည်မရှိ', askRight: 'စနစ်က ဤအမည်ကို လက်ခံရရှိပြီးပါပြီ။ သင့်တွင် မဲပေးခွင့်ရှိပါက စနစ်တာဝန်ခံကို ခွင့်ဖွင့်ပေးရန် ပြောပါ။ ပြီးလျှင် «ထပ်ကြိုးစားပါ» ကို နှိပ်ပါ',
+    group: (id, t) => `အုပ်စု ${id}: ${t}`, invite: ['အလုပ်စွမ်းဆောင်မှုကို ကြည့်ပြီး ထိုက်တန်သူကို ရွေးပါ', 'ကြိုးစားသူ၊ အလုပ်တော်သူ'],
+    done: (at) => `သင် မဲပေးပြီးပါပြီ။ စနစ်က ပထမအကြိမ်ကိုသာ ယူသည် (${at})`, notYet: (at) => `မဲပေးပွဲ ဖွင့်ချိန် ${at}`, closed: 'မဲပေးပွဲ ပိတ်ပြီးပါပြီ', notReady: 'အဆင်သင့် မဖြစ်သေးပါ။ စနစ်တာဝန်ခံ၏ အသိပေးချက်ကို စောင့်ပါ',
+    awards: (n) => `ဆု ${n} ဆု`, upTo: (n) => `အများဆုံး ${n} ဦး ရွေးနိုင်သည်`, until: (at) => `ပိတ်ချိန် ${at}`, start: 'မဲစပေးရန်',
+    allDone: 'မဲအားလုံး ပေးပြီးပါပြီ ကျေးဇူးတင်ပါသည်', hello: (n) => `မင်္ဂလာပါ ${n}`, trial: 'စမ်းသပ်မှုသာ ဖြစ်သည်။ ယခုပေးသော မဲကို တကယ် မရေတွက်ပါ', trialShort: 'စမ်းသပ်မှု၊ တကယ် မရေတွက်ပါ',
+    none: 'ဤတစ်ကြိမ် သင် မဲပေးရန် မလိုပါ', noneWhy: 'ဤမဲပေးပွဲသည် ကြီးကြပ်ရေးမှူး၊ စာရေး၊ စီမံရေးဝန်ထမ်းနှင့် စီမံခန့်ခွဲသူများအတွက်သာ ဖြစ်သည်။ သင့်တွင် မဲပေးခွင့် ရှိသင့်သည်ဟု ထင်ပါက စနစ်တာဝန်ခံကို ပြောပါ',
+    no: (n) => `နံပါတ် ${n}`, rules: ['ကြယ်တပ်ရန် အမည်ကို နှိပ်ပါ။ ပြန်ဖြုတ်ရန် ထပ်နှိပ်ပါ', 'မိမိ၏ ဆွေမျိုးကို မဲမပေးပါနှင့်', 'တစ်ကြိမ်သာ မဲပေးနိုင်သည်။ ပို့ပြီးလျှင် ပြင်၍မရပါ'],
+    notFound: 'ဤအမည်ကို မတွေ့ပါ။ အမည်၏ တစ်စိတ်တစ်ပိုင်းကိုသာ ရိုက်ကြည့်ပါ', find: 'အမည် သို့မဟုတ် နံပါတ် ရှာရန်', other: 'အခြား', check: 'မပို့မီ စစ်ဆေးရန်', picked: (n, max) => ['ရွေးပြီး ', `${max} ဦးအနက် ${n} ဦး`],
+    youPicked: (n) => `သင် ${n} ဦး ရွေးထားသည်`, more: (n) => `နောက်ထပ် ${n} ဦး ရွေးနိုင်သေးသည်။ ထပ်ရွေးလိုပါက «ပြန်သွားပြင်ရန်» ကို နှိပ်ပါ`, final: 'ပို့ပြီးလျှင် ပြင်၍မရပါ။ ', secret: 'မဲတစ်ခုချင်းစီကို စနစ်တာဝန်ခံသာ မြင်ရသည်။ ကုမ္ပဏီက ဆုရသူများကိုသာ ကြေညာမည်',
+    send: 'မဲပို့ရန်', edit: 'ပြန်သွားပြင်ရန်', sending: 'မဲပို့နေသည်။ ဤစာမျက်နှာကို မပိတ်ပါနှင့်…', changed: 'ရွေးချယ်ရမည့် အမည်စာရင်း ပြောင်းသွားပါပြီ။ ထပ်မံရွေးချယ်ပါ',
+    time: '', err: { TOKEN: 'LINE ဖြင့် အတည်ပြု၍မရပါ။ ဤစာမျက်နှာကို ပိတ်ပြီး ပြန်ဖွင့်ပါ', CONFIG: 'စနစ် ပြင်ဆင်မှု မပြီးသေးပါ။ စနစ်တာဝန်ခံကို ပြောပါ', UNBOUND: 'ဤ LINE တွင် မဲပေးခွင့် မရှိသေးပါ။ စနစ်တာဝန်ခံကို ပြောပါ', RIGHT: 'သင့်တွင် ဤမဲပေးပွဲအတွက် မဲပေးခွင့် မရှိပါ',
+      ALREADY: 'သင် မဲပေးပြီးပါပြီ။ စနစ်က ပထမအကြိမ်ကိုသာ ယူသည်', CLOSED: 'ယခု မဲလက်မခံပါ။ ဤမဲကို မသိမ်းဆည်းထားပါ', STALE: 'မဲပေးပွဲ အချက်အလက် ပြောင်းသွားပါပြီ။ ထပ်မံရွေးချယ်ပါ', PICKS: 'ရွေးချယ်မှု မမှန်ပါ။ ပြန်သွားပြီး ထပ်ရွေးပါ',
+      SELF: 'မိမိကိုယ်ကို မဲမပေးနိုင်ပါ', BUSY: 'တစ်ပြိုင်နက် အသုံးပြုသူ များနေပါသည်။ ထပ်နှိပ်ပါ', BAD: 'စနစ် ချို့ယွင်းနေပါသည်။ ထပ်ကြိုးစားပါ', SYSTEM: 'စနစ် ချို့ယွင်းနေပါသည်။ ထပ်ကြိုးစားပါ' },
+    names: { 'พนักงานรายวันและเหมา': 'နေ့စားနှင့် ပုတ်ပြတ် ဝန်ထမ်းများ', 'หัวหน้างาน เสมียน และเจ้าหน้าที่ธุรการ': 'ကြီးကြပ်ရေးမှူး၊ စာရေးနှင့် စီမံရေးဝန်ထမ်းများ' },
+    depts: { ไม้แห้ง: 'သစ်ခြောက်', โรงเลื่อย: 'သစ်စက်', ไม้ชิพ: 'သစ်သားချစ်ပ်', คนขับรถโฟล์คลิฟท์: 'Forklift မောင်းသူ', คนขับรถ: 'ကားမောင်းသူ', คนเกี่ยวไม้: 'သစ်တုံးချိတ်သူ', ไม้สด: 'သစ်စို', บอยเลอร์: 'ဘွိုင်လာ', ดูแลสวนยาง: 'ရာဘာခြံ ပြုစုသူ',
+      'เสมียน / หัวหน้างาน': 'စာရေး / ကြီးကြပ်ရေးမှူး', เตา: 'မီးဖို', ช่าง: 'စက်ပြင်ဆရာ', การเงิน: 'ဘဏ္ဍာရေး', บัญชี: 'စာရင်းကိုင်', 'ผช.บัญชี': 'စာရင်းကိုင် လက်ထောက်', 'ผช.ขาย': 'အရောင်း လက်ထောက်', ฝ่ายจัดซื้อ: 'ဝယ်ယူရေးဌာန', แม่บ้าน: 'သန့်ရှင်းရေး' },
+  },
+};
+let lang = 'th', t = SAY.th;
+/** เปลี่ยนภาษาทั้งหน้า ภาษาที่ไม่รู้จัก = ไทย */
+function speak(k) {
+  lang = Object.prototype.hasOwnProperty.call(SAY, k) ? k : 'th'; t = SAY[lang];
+  document.documentElement.lang = lang; document.title = t.title;
+}
+/** ภาษาที่คนเลือกบนหน้านี้มาก่อน แล้วจึงเป็นภาษาที่เลือกไว้ใน LINE */
+const ownLang = () => sget('lang') || (me && me.lang) || (/^(km|my)/.exec(navigator.language) || ['th'])[0].slice(0, 2);
+/** วันที่จากเซิร์ฟเวอร์เป็น พ.ศ. ("28/12/2569 19:00 น.") กัมพูชาและพม่าใช้ ค.ศ. เหมือนโปสเตอร์ */
+const when = (s) => (lang === 'th' ? s : String(s).replace(/^(\d+\/\d+\/)(\d{4}) (\d\d:\d\d).*$/, (_, d, y, h2) => `${d}${y - 543} ${t.time}${h2}`));
+/** ชื่อกลุ่มและแผนกอยู่ในชีตเป็นไทย แปลเฉพาะคำที่รู้จัก แผนกมีคำไทยกำกับ เพราะชื่อคนในบัตรเป็นไทย */
+const nameOf = (s) => (t.names && t.names[s]) || s;
+const deptOf = (s) => (t.depts && t.depts[s] ? `${t.depts[s]} (${s})` : s);
+function langBar(redraw) {
+  return h('div', { class: 'langs', role: 'group', 'aria-label': 'ภาษา / ភាសា / ဘာသာစကား' }, Object.keys(LANGS).map((k) => h('button', { type: 'button', lang: k, 'aria-pressed': String(k === lang), onclick: () => { sset('lang', k); speak(k); redraw(); } }, LANGS[k])));
+}
 let me = null;        // ข้อมูลจากเซิร์ฟเวอร์ล่าสุด
 let picks = {};       // { voteId: [เลข] } เก็บในหน้านี้เท่านั้น
 let sending = false;
@@ -93,7 +175,7 @@ function h(tag, attrs, ...kids) {
 }
 function page(title, sub, back, kids, foot) {
   document.querySelector('header').className = back ? '' : 'hero';
-  $('head').replaceChildren(...[back && h('button', { onclick: back }, '‹ กลับ'), h('h1', {}, title), sub && h('p', {}, sub)].filter(Boolean));
+  $('head').replaceChildren(...[back && h('button', { onclick: back }, t.back), h('h1', {}, lang === 'th' ? title : words(title)), sub && h('p', {}, sub)].filter(Boolean));
   $('main').replaceChildren(...kids.filter(Boolean));
   $('main').className = foot ? 'footed' : '';
   $('foot').replaceChildren(...(foot ? [h('div', { class: 'foot' }, h('div', {}, foot))] : []));
@@ -108,7 +190,7 @@ const STAR = (() => {
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M${all.join('L')}Z"/><g>${all.map((a, i) => `<path d="M50 53L${a}L${all[(i + 1) % 10]}Z" style="fill:${i % 2 ? '#E3A937' : '#FBD977'}"/>`).join('')}</g></svg>`;
 })();
 const wood = (card) => h('div', { class: 'wood' }, card, art(SNOW));
-const wait = (text) => page('โหวตพนักงานดีเด่น SKS', '', null, [h('div', { class: 'wait' }, h('i'), text)]);
+const wait = (text) => page(t.title, '', null, [h('div', { class: 'wait' }, h('i'), text)]);
 
 /* ---------- คุยกับเซิร์ฟเวอร์ ---------- */
 class ApiError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
@@ -121,11 +203,11 @@ async function api(action, extra) {
     });
     data = await res.json();
   } catch (e) {
-    throw new ApiError('NET', 'เชื่อมต่อไม่ได้ กรุณาเช็กอินเทอร์เน็ตแล้วลองอีกครั้ง');
+    throw new ApiError('NET', t.net);
   }
   if (data.ok) return data;
   if (data.code === 'TOKEN' && !liff.isInClient() && sget('relogin') !== '1') { sset('relogin', '1'); relogin(); return new Promise(() => {}); }
-  throw new ApiError(data.code, data.error || 'เกิดข้อผิดพลาด');
+  throw new ApiError(data.code, (t.err && t.err[data.code]) || data.error || t.oops);
 }
 function tokenFresh() { try { const d = liff.getDecodedIDToken(); return !!d && d.exp * 1000 > Date.now() + 60000; } catch (e) { return false; } }
 function relogin() { try { liff.logout(); } catch (e) { /* ยังไม่ได้ล็อกอิน */ } liff.login({ redirectUri: location.href }); }
@@ -133,51 +215,56 @@ function sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return 
 function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* เบราว์เซอร์ปิดไว้ */ } }
 
 async function start() {
-  wait('กำลังเปิดหน้าโหวต…');
+  speak(ownLang());
+  wait(t.opening);
   try {
     await liff.init({ liffId: LIFF_ID });
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     if (!liff.isInClient() && !tokenFresh()) { relogin(); return; } // เปิดบนคอม token เก่าอาจหมดอายุแล้ว
     me = await api('me');
     sset('relogin', '');
+    speak(ownLang());
     me.bound ? home() : notYet();
   } catch (e) { failed(e); }
 }
 function failed(e) {
   console.error(e);
   const token = e.code === 'TOKEN';
-  page('เปิดหน้าโหวตไม่ได้', '', null, [h('div', { class: 'sheet' },
-    h('p', {}, e instanceof ApiError ? e.message : 'เปิดผ่าน LINE ไม่สำเร็จ กรุณาลองอีกครั้ง'),
-    token ? h('button', { class: 'btn', onclick: () => (liff.isInClient() ? liff.closeWindow() : relogin()) }, liff.isInClient() ? 'ปิดหน้านี้' : 'ล็อกอินใหม่')
-      : h('button', { class: 'btn', onclick: start }, 'ลองอีกครั้ง'))]);
+  page(t.cantOpen, '', null, [h('div', { class: 'sheet' },
+    h('p', {}, e instanceof ApiError ? e.message : t.lineFail),
+    token ? h('button', { class: 'btn', onclick: () => (liff.isInClient() ? liff.closeWindow() : relogin()) }, liff.isInClient() ? t.close : t.login)
+      : h('button', { class: 'btn', onclick: start }, t.retry))]);
 }
 
 /* ---------- LINE นี้ยังไม่ได้รับสิทธิ์จากผู้ดูแล ---------- */
 function notYet() {
-  page('ยังไม่ได้เปิดสิทธิ์โหวต', 'โหวตพนักงานดีเด่น SKS', null, [h('section', { class: 'sheet' },
-    h('p', { class: 'soft', style: 'margin-top:0' }, 'ชื่อใน LINE ของคุณ'), h('h2', {}, me.lineName || 'ไม่มีชื่อ'),
-    h('p', {}, 'ระบบได้รับชื่อนี้แล้ว ถ้าคุณมีสิทธิ์โหวต กรุณาแจ้งผู้ดูแลให้เปิดสิทธิ์ แล้วกดลองอีกครั้ง'),
-    h('button', { class: 'btn', onclick: start }, 'ลองอีกครั้ง'))]);
+  page(t.noRight, t.title, null, [langBar(notYet), h('section', { class: 'sheet' },
+    h('p', { class: 'soft', style: 'margin-top:0' }, t.yourLine), h('h2', {}, me.lineName || t.noName),
+    h('p', {}, t.askRight),
+    h('button', { class: 'btn', onclick: start }, t.retry))]);
 }
 
 /* ---------- หน้าแรก: กลุ่มที่มีสิทธิ์โหวต ---------- */
-const titleOf = (v) => `กลุ่ม ${v.id}: ${v.title}`;
+const titleOf = (v) => t.group(v.id, nameOf(v.title));
 /** ประโยคเชิญชวน แยกเป็นสองท่อน จอแคบจะตัดบรรทัดตรงรอยต่อ ไม่ตัดกลางคำ */
-const invite = () => h('p', { class: 'invite' }, h('span', {}, 'เลือกคนที่ใช่ จากผลงานที่ทำ'), ' ', h('span', {}, 'ขยัน ทำงานเก่ง'));
+/** ตัดบรรทัดตรงช่องว่างก่อน กัมพูชาและพม่าเขียนติดกันยาว มือถือมักตัดกลางคำ */
+const words = (s) => s.split(' ').flatMap((x, i) => [i ? ' ' : '', h('span', { class: 'part' }, x)]);
+const invite = () => h('p', { class: 'invite' }, h('span', {}, words(t.invite[0])), ' ', h('span', {}, words(t.invite[1])));
 function home(notice) {
   const card = (v) => {
     const open = v.state === 'open';
-    const text = { done: `คุณโหวตแล้ว ระบบยึดรอบที่ 1 (${v.votedAt})`, not_yet: `เปิดโหวต ${v.opensAt}`, closed: 'ปิดโหวตแล้ว', not_ready: 'ยังไม่พร้อม กรุณารอผู้ดูแลแจ้ง',
-      open: `${v.awards ? `มี ${v.awards} รางวัล · ` : ''}เลือกได้ไม่เกิน ${v.max} คน${v.closesAt ? ` · ปิดรับ ${v.closesAt}` : ''}` }[v.state];
-    return wood(h('section', { class: 'sheet' }, h('h2', {}, titleOf(v)), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
-      open && h('button', { class: 'btn', onclick: () => ballot(v) }, 'เริ่มโหวต')));
+    const text = { done: t.done(when(v.votedAt)), not_yet: t.notYet(when(v.opensAt)), closed: t.closed, not_ready: t.notReady,
+      open: [[v.awards && t.awards(v.awards), t.upTo(v.max)].filter(Boolean).join(' · '), v.closesAt && h('span', { class: 'line' }, t.until(when(v.closesAt)))] }[v.state];
+    return wood(h('section', { class: 'sheet' }, h('h2', {}, lang === 'th' ? titleOf(v) : words(titleOf(v))), h('p', { class: v.state === 'done' ? 'done' : 'soft' }, text),
+      open && h('button', { class: 'btn', onclick: () => ballot(v) }, t.start)));
   };
   const all = me.votes.length && me.votes.every((v) => v.state === 'done');
-  page(all ? 'โหวตครบแล้ว ขอบคุณครับ' : `สวัสดี ${me.name}`, all ? me.name : 'โหวตพนักงานดีเด่น SKS', null, [
-    me.testing && h('p', { class: 'err' }, 'โหมดทดลอง ผลที่ส่งตอนนี้ไม่นับจริง'),
+  page(all ? t.allDone : t.hello(me.name), all ? me.name : t.title, null, [
+    langBar(() => home()),
+    me.testing && h('p', { class: 'err' }, t.trial),
     h('p', { class: 'err', role: 'alert' }, notice),
     me.votes.some((v) => v.state === 'open' || v.state === 'not_yet') && invite(),
-    !me.votes.length && h('section', { class: 'sheet' }, h('h2', {}, 'คุณไม่ต้องโหวตครั้งนี้'), h('p', { class: 'soft' }, 'โหวตนี้เปิดให้หัวหน้างาน เสมียน ธุรการ และผู้บริหารเท่านั้น ถ้าคิดว่าคุณควรมีสิทธิ์ กรุณาแจ้งผู้ดูแล')),
+    !me.votes.length && h('section', { class: 'sheet' }, h('h2', {}, t.none), h('p', { class: 'soft' }, t.noneWhy)),
     ...me.votes.map(card)]);
 }
 
@@ -187,17 +274,16 @@ function ballot(v) {
   const rows = [];
   const byDept = v.id === 1; // กลุ่ม 1 แยกตามแผนก กลุ่ม 2 เป็นรายชื่อเดียว
   const row = (c) => {
-    const input = h('input', { type: 'checkbox', 'aria-label': `เบอร์ ${c.no} ${c.name}`, onchange: () => {
+    const input = h('input', { type: 'checkbox', 'aria-label': `${t.no(c.no)} ${c.name}`, onchange: () => {
       const i = chosen.indexOf(c.no);
       if (i >= 0) chosen.splice(i, 1); else if (chosen.length < v.max) chosen.push(c.no);
       paint();
     } });
-    const el = h('label', { class: 'row' }, h('span', { class: 'no' }, String(c.no)), h('span', { class: 'who' }, c.name, !byDept && c.dept && h('small', {}, c.dept)), h('span', { class: 'box' }, art(STAR)), input);
+    const el = h('label', { class: 'row' }, h('span', { class: 'no' }, String(c.no)), h('span', { class: 'who' }, c.name, !byDept && c.dept && h('small', {}, deptOf(c.dept))), h('span', { class: 'box' }, art(STAR)), input);
     rows.push({ c, el, input });
     return el;
   };
-  const kids = [h('section', { class: 'sheet' }, invite(), h('h2', {}, `เลือกได้ไม่เกิน ${v.max} คน`),
-    h('ul', { class: 'rules' }, h('li', {}, 'แตะชื่อเพื่อติดดาว แตะซ้ำเพื่อเอาออก'), h('li', {}, 'งดโหวตให้ญาติของตัวเอง'), h('li', {}, 'โหวตได้ครั้งเดียว ส่งแล้วแก้ไม่ได้')))];
+  const kids = [h('section', { class: 'sheet' }, invite(), h('h2', {}, t.upTo(v.max)), h('ul', { class: 'rules' }, t.rules.map((r) => h('li', {}, words(r)))))];
   const blocks = []; // [หัวข้อแผนก, กล่องรายชื่อ, แถวในกล่อง]
   const block = (title, list) => {
     const from = rows.length;
@@ -206,9 +292,9 @@ function ballot(v) {
     blocks.push([head, box, rows.slice(from)]);
     kids.push(...[head, box].filter(Boolean));
   };
-  const none = h('p', { class: 'soft', hidden: true }, 'ไม่พบชื่อนี้ ลองพิมพ์แค่บางส่วนของชื่อ');
+  const none = h('p', { class: 'soft', hidden: true }, t.notFound);
   if (v.candidates.length > 25) { // รายชื่อยาว พิมพ์หาได้ ไม่ต้องเลื่อน
-    kids[0].append(h('input', { class: 'find', type: 'search', placeholder: 'ค้นหาชื่อหรือเบอร์', 'aria-label': 'ค้นหาชื่อหรือเบอร์', autocomplete: 'off', oninput: (e) => {
+    kids[0].append(h('input', { class: 'find', type: 'search', placeholder: t.find, 'aria-label': t.find, autocomplete: 'off', oninput: (e) => {
       const q = e.target.value.trim().toLowerCase();
       blocks.forEach(([head, box, list]) => {
         list.forEach(({ c, el }) => { el.hidden = !!q && String(c.no) !== q && !c.name.toLowerCase().includes(q); });
@@ -218,17 +304,18 @@ function ballot(v) {
       none.hidden = !rows.every(({ el }) => el.hidden);
     } }), none);
   }
-  if (byDept) [...new Set(v.candidates.map((c) => c.dept))].forEach((d) => block(d || 'อื่น ๆ', v.candidates.filter((c) => c.dept === d)));
+  if (byDept) [...new Set(v.candidates.map((c) => c.dept))].forEach((d) => block(d ? deptOf(d) : t.other, v.candidates.filter((c) => c.dept === d)));
   else block('', v.candidates);
   const count = h('div', { class: 'count' });
-  const next = h('button', { class: 'btn', onclick: () => confirmPage(v) }, 'ตรวจก่อนส่ง');
+  const next = h('button', { class: 'btn', onclick: () => confirmPage(v) }, t.check);
   const paint = () => {
     const full = chosen.length >= v.max;
     rows.forEach(({ c, el, input }) => { const on = chosen.includes(c.no); input.checked = on; input.disabled = full && !on; el.className = 'row' + (on ? ' on' : full ? ' full' : ''); });
-    count.replaceChildren(h('span', {}, 'เลือกแล้ว ', h('b', {}, `${chosen.length} จาก ${v.max} คน`)), h('span', { class: 'soft' }, chosen.map((no) => v.candidates.find((c) => c.no === no).name).join(', ')));
+    const [label, count2] = t.picked(chosen.length, v.max);
+    count.replaceChildren(h('span', {}, label, h('b', {}, count2)), h('span', { class: 'soft' }, chosen.map((no) => v.candidates.find((c) => c.no === no).name).join(', ')));
     next.disabled = !chosen.length;
   };
-  page(titleOf(v), me.testing ? 'โหมดทดลอง ไม่นับจริง' : '', () => home(), kids, [count, next]);
+  page(titleOf(v), me.testing ? t.trialShort : '', () => home(), kids, [count, next]);
   paint();
 }
 
@@ -236,18 +323,18 @@ function ballot(v) {
 function confirmPage(v, error) {
   const list = picks[v.id].map((no) => v.candidates.find((c) => c.no === no)).sort((a, b) => a.no - b.no);
   const left = v.max - list.length;
-  page('ตรวจก่อนส่ง', titleOf(v), () => ballot(v), [
+  page(t.check, titleOf(v), () => ballot(v), [
     h('p', { class: 'err', role: 'alert' }, error),
-    h('section', { class: 'sheet' }, h('h2', {}, `คุณเลือก ${list.length} คน`),
-      h('ul', { class: 'picked' }, list.map((c) => h('li', {}, h('span', {}, String(c.no)), h('div', {}, c.name, c.dept && h('small', {}, c.dept))))),
-      left > 0 && h('p', { class: 'soft' }, `เลือกเพิ่มได้อีก ${left} คน ถ้าต้องการให้กดกลับไปแก้`)),
-    h('section', { class: 'sheet' }, h('p', { style: 'margin:0' }, h('b', {}, 'ส่งแล้วแก้ไม่ได้ '), 'ผู้ดูแลระบบเท่านั้นที่เห็นบัตรรายใบ บริษัทประกาศเฉพาะผู้ได้รางวัล')),
-  ], [h('button', { class: 'btn', onclick: () => send(v) }, 'ส่งโหวต'), h('button', { class: 'btn plain', onclick: () => ballot(v) }, 'กลับไปแก้')]);
+    h('section', { class: 'sheet' }, h('h2', {}, t.youPicked(list.length)),
+      h('ul', { class: 'picked' }, list.map((c) => h('li', {}, h('span', {}, String(c.no)), h('div', {}, c.name, c.dept && h('small', {}, deptOf(c.dept)))))),
+      left > 0 && h('p', { class: 'soft' }, t.more(left))),
+    h('section', { class: 'sheet' }, h('p', { style: 'margin:0' }, h('b', {}, t.final), t.secret)),
+  ], [h('button', { class: 'btn', onclick: () => send(v) }, t.send), h('button', { class: 'btn plain', onclick: () => ballot(v) }, t.edit)]);
 }
 async function send(v) {
   if (sending) return;
   sending = true;
-  wait('กำลังส่งโหวต กรุณาอย่าปิดหน้านี้…');
+  wait(t.sending);
   const body = { voteId: v.id, picks: picks[v.id], ver: me.ver };
   try {
     let r;
@@ -263,7 +350,7 @@ async function send(v) {
         me = await api('me');
         const now = me.votes.find((x) => x.id === v.id);
         if (now.state !== 'open') { home(e.code === 'CLOSED' ? e.message : ''); return; }
-        if (me.ver !== ver) { picks = {}; home('รายชื่อผู้เข้าชิงเปลี่ยนแล้ว กรุณาเลือกใหม่'); return; } // เลขเดิมอาจเป็นคนอื่นแล้ว
+        if (me.ver !== ver) { picks = {}; home(t.changed); return; } // เลขเดิมอาจเป็นคนอื่นแล้ว
         v = now;
       } catch (e2) { /* ยังต่อไม่ได้ แสดงข้อความเดิม */ }
     }
